@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Jade 💗</title>
+
+  <style>
+    :root{
+      --bg1:#0b0b12;
+      --bg2:#121224;
+      --card: rgba(255,255,255,.08);
+      --border: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --glow: rgba(255, 120, 190, .35);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(255,120,190,.18), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(120,170,255,.16), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Lluvia de corazones */
+    .heart-rain{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .heart{
+      position:absolute;
+      top:-60px;
+      opacity:.9;
+      filter: drop-shadow(0 0 10px rgba(255,120,190,.35));
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      user-select:none;
+      will-change: transform;
+    }
+
+    @keyframes fall{
+      0%   { transform: translateY(-80px) rotate(0deg); opacity:0; }
+      8%   { opacity:1; }
+      100% { transform: translateY(115vh) rotate(320deg); opacity:0; }
+    }
+
+    /* Estrellitas suaves */
+    .stars{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.8), transparent 40%),
+        radial-gradient(1.5px 1.5px at 140px 90px, rgba(255,255,255,.7), transparent 40%),
+        radial-gradient(1px 1px at 280px 160px, rgba(255,255,255,.55), transparent 40%);
+      background-size: 900px 260px;
+      animation: drift 14s linear infinite;
+      z-index:0;
+    }
+    @keyframes drift{
+      from{ transform: translateY(0); }
+      to{ transform: translateY(80px); }
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-bottom:16px;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px var(--glow);
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: linear-gradient(90deg,#ff78be,#7aa7ff);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+    }
+    @media (max-width:820px){
+      .hero{ grid-template-columns:1fr; }
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:18px;
+      backdrop-filter: blur(12px);
+      box-shadow:0 16px 50px rgba(0,0,0,.35);
+    }
+
+    h1{
+      font-size: clamp(28px,3.6vw,44px);
+      margin: 0 0 10px;
+      line-height: 1.05;
+    }
+
+    p{
+      margin: 0 0 10px;
+      color: var(--muted);
+      line-height:1.6;
+      font-size:16px;
+    }
+
+    .buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    button{
+      cursor:pointer;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      padding:11px 14px;
+      font-weight:600;
+      transition: transform .12s ease, background .2s ease, border-color .2s ease;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: rgba(255,255,255,.11);
+    }
+
+    .primary{
+      border-color: rgba(255,120,190,.45);
+      background: linear-gradient(90deg, rgba(255,120,190,.18), rgba(120,170,255,.14));
+      box-shadow: 0 0 30px rgba(255,120,190,.18);
+    }
+
+    .pill{
+      border-radius:18px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      padding:14px;
+      margin-bottom:10px;
+    }
+
+    /* Galería 4 fotos */
+    .gallery{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    @media (max-width:820px){
+      .gallery{ grid-template-columns: repeat(2, 1fr); }
+    }
+    .gallery img{
+      width:100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      transition: transform .18s ease;
+      cursor:pointer;
+    }
+    .gallery img:hover{
+      transform: scale(1.02);
+    }
+
+    /* Música */
+    .music{
+      display:grid;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .spotify{
+      width:100%;
+      border-radius: 16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.16);
+    }
+    iframe{ border:0; width:100%; height:152px; }
+
+    footer{
+      margin-top:24px;
+      text-align:center;
+      color: rgba(255,255,255,.55);
+      font-size:14px;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      place-items:center;
+      padding: 16px;
+      z-index: 99;
+      backdrop-filter: blur(6px);
+    }
+    .modal.show{ display:grid; }
+    .modal-box{
+      background: rgba(20,20,35,.92);
+      border-radius:20px;
+      border:1px solid var(--border);
+      padding:18px;
+      max-width:760px;
+      width:100%;
+      box-shadow:0 20px 80px rgba(0,0,0,.55);
+    }
+    .close{
+      float:right;
+      background: rgba(255,255,255,.08);
+    }
+    #modalImg{
+      width:100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="heart-rain" id="heartRain"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="badge">
+        <div class="dot"></div>
+        <span>Para Jade 💗</span>
+      </div>
+      <div class="badge" id="today"></div>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h1>Jade, te amo 💗</h1>
+        <p>
+          Jade, te amo con todo mi corazón, mi amor.
+          Eres lo mejor que me ha pasado en la vida.
+          Gracias por existir y por hacer mis días más lindos.
+        </p>
+
+        <div class="buttons">
+          <button class="primary" id="btnSurprise">Apretá aquí 💞</button>
+          <button id="btnLetter">Cartita ✉️</button>
+          <button id="btnReasons">Te amo 💘</button>
+        </div>
+
+        <div class="music">
+          <p style="margin-top:10px;">
+            Esta es la música 🎵 (dale play acá):
+          </p>
+
+          <!-- Spotify Embed (funciona con el track) -->
+          <div class="spotify">
+            <iframe
+              style="border-radius:16px"
+              src="https://open.spotify.com/embed/track/32hCu0oPVHeGwLDf3FSIPf?utm_source=generator"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <p style="font-size:14px; margin:0; color: rgba(255,255,255,.62);">
+        
+          </p>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="pill">
+          <b>Mi amor hermosa:</b>
+          <div style="font-size:18px;">Jadecita</div>
+        </div>
+
+        <div class="pill">
+          <b>te prometo</b>
+          <small>
+            Te cuido, te respeto y te elijo siempre.
+            Eres mi prioridad, mi osita hermosa.
+          </small>
+        </div>
+
+        <div class="pill">
+          <b>Estado:</b>
+          <small>Enamorado de ti 🥹</small>
+        </div>
+
+        <p style="margin-top:12px;">4 fotitos de nosotros 🖼️</p>
+        <div class="gallery">
+          <img src="imagenes/1.jpg" alt="Foto 1" class="gimg" />
+          <img src="imagenes/2.jpg" alt="Foto 2" class="gimg" />
+          <img src="imagenes/3.jpg" alt="Foto 3" class="gimg" />
+          <img src="imagenes/4.jpg" alt="Foto 4" class="gimg" />
+        </div>
+        <p style="font-size:13px; margin-top:10px; color: rgba(255,255,255,.62);">
+          
+        </p>
+      </aside>
+    </main>
+
+    <footer>
+      Hecho con amor por Martín 💗
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" id="btnClose">Cerrar ✖</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <img id="modalImg" src="" alt="" style="display:none;" />
+    </div>
+  </div>
+
+  <script>
+    // Fecha
+    document.getElementById("today").textContent =
+      new Date().toLocaleDateString("es-CL", { year:"numeric", month:"long", day:"numeric" });
+
+    // Modal
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalImg = document.getElementById("modalImg");
+
+    function openModal(title, text){
+      modalImg.style.display = "none";
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modal.classList.add("show");
+    }
+    function openImg(src, alt){
+      modalTitle.textContent = alt || "💗";
+      modalText.textContent = "";
+      modalImg.src = src;
+      modalImg.alt = alt || "";
+      modalImg.style.display = "block";
+      modal.classList.add("show");
+    }
+    document.getElementById("btnClose").onclick = () => modal.classList.remove("show");
+    modal.onclick = e => { if(e.target === modal) modal.classList.remove("show"); };
+
+    // Botones
+    document.getElementById("btnSurprise").onclick = () =>
+      openModal("Te amo 💗",
+        "Gracias por existir, mi amor. Eres lo mejor que me ha pasado en la vida. " +
+        "Gracias por ser tan linda y tan atenta conmigo. Eres mi razón de amar con todo mi ser."
+      );
+
+    document.getElementById("btnLetter").onclick = () =>
+      openModal("Cartita ✉️",
+        "Jade, te amo con todo mi corazón. " +
+        "Quiero que sepas algo desde lo más sincero de mi ser: te amo más de lo que las palabras pueden explicar. " +
+        "No existe un solo día en el que no piense en ti. Amo cada momento juntos, cuando reímos, cuando nos chiveamos y cuando simplemente estamos uno al lado del otro. " +
+        "Eres lo mejor que me ha pasado en la vida y siempre lo vas a ser. " +
+        "Prometo cuidarte, respetarte y elegirte siempre. Te amo con todo mi corazón, mi amor."
+      );
+
+    document.getElementById("btnReasons").onclick = () =>
+      openModal("Te amo 💘",
+        "Tu forma de ser es única y me fascina. " +
+        "Tu sonrisa ilumina mi vida incluso en los días más difíciles. " +
+        "Contigo quiero un futuro lindo y lleno de amor. " +
+        "Tienes los ojitos más hermosos del universo, una mirada que quiero ver toda mi vida."
+      );
+
+    // Click en fotos -> modal grande
+    document.querySelectorAll(".gimg").forEach(img=>{
+      img.addEventListener("click", ()=> openImg(img.src, img.alt));
+    });
+
+    // Lluvia de corazones
+    const rain = document.getElementById("heartRain");
+    const HEARTS = ["💗","💖","💘","💕"];
+    const COUNT = 26; // cantidad en pantalla
+
+    function makeHeart(){
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+
+      const left = Math.random() * 100;
+      const size = 14 + Math.random() * 22; // px
+      const duration = 4 + Math.random() * 5; // seg
+      const delay = Math.random() * 5; // seg
+
+      el.style.left = left + "vw";
+      el.style.fontSize = size + "px";
+      el.style.animationDuration = duration + "s";
+      el.style.animationDelay = delay + "s";
+      el.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+
+      rain.appendChild(el);
+
+      // por si el navegador acumula, lo reciclamos
+      setTimeout(()=> { el.remove(); makeHeart(); }, (duration + delay) * 1000);
+    }
+
+    for(let i=0;i<COUNT;i++) makeHeart();
+  </script>
+</body>
+</html>
